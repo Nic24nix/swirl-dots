@@ -1,0 +1,218 @@
+{
+    // Main bar configuration
+    "layer": "top",
+    "position": "top",
+
+    // Module sections
+    "modules-left": [
+        "wlr/taskbar",
+        "mpris"
+    ],
+
+    "modules-center": [
+        "clock",
+    ],
+
+    
+    "modules-right": [
+        "custom/custom.sh", /* for custom script */
+/*         "idle_inhibitor", */
+        "cpu",
+	"custom/separator",
+        "memory",
+	"custom/separator",
+        "temperature",
+	"custom/separator",
+        "pulseaudio",
+	"custom/separator",
+        "tray",
+	"custom/separator",
+	"battery",
+	"custom/separator",
+	"custom/separator"
+
+    ],
+
+    // Taskbar for open windows
+    "wlr/taskbar": {
+        "format": "{icon}",
+        "icon-size": 15,
+        "icon-theme": "Adwaita",
+        "tooltip-format": "{title}",
+        "on-click": "activate",
+        "on-click-right": "close",
+        "app_ids-mapping": {
+            "firefoxdeveloperedition": "firefox-developer-edition"
+        },
+        "rewrite": {
+            "Firefox Web Browser": "Firefox",
+            "Foot Server": "Terminal"
+        }
+    },
+
+    // Custom separator
+    "custom/separator": {
+        "format": " ",
+        "interval": "once",
+        "tooltip": false
+    },
+
+    "mpris": {
+        "format": " 🎙️{artist} - {title}",
+        "tooltip": true,
+        "scroll": true,
+        "max-length": 40
+    },
+    // Enhanced clock (change timezone if you need to)
+    "clock": {
+        "timezone": "America/Argentina/Buenos_Aires",
+        "format": "{:%a %d %b %H:%M}",
+        "format-alt": "{:%Y-%m-%d %H:%M:%S}",
+        "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
+        "calendar": {
+            "mode": "year",
+            "mode-mon-col": 3,
+            "weeks-pos": "right",
+            "on-scroll": 1,
+            "on-click-right": "mode",
+            "format": {
+                "months": "<span color='#ffead3'><b>{}</b></span>",
+                "days": "<span color='#ecc6d9'><b>{}</b></span>",
+                "weeks": "<span color='#99ffdd'><b>W{}</b></span>",
+                "weekdays": "<span color='#ffcc66'><b>{}</b></span>",
+                "today": "<span color='#ff6699'><b><u>{}</u></b></span>"
+            }
+        },
+        "actions": {
+            "on-click-right": "mode",
+            "on-click-forward": "tz_up",
+            "on-click-backward": "tz_down",
+            "on-scroll-up": "shift_up",
+            "on-scroll-down": "shift_down"
+        }
+    },
+
+    // System monitoring
+    "cpu": {
+        "format": "CPU {usage}% ",
+        "tooltip": true,
+        "interval": 2,
+        "on-click": "foot -e htop"
+    },
+
+    "memory": {
+        "format": "RAM {percentage}% ",
+        "tooltip-format": "Memory: {used:0.1f}G/{total:0.1f}G ({percentage}%)\nSwap: {swapUsed:0.1f}G/{swapTotal:0.1f}G",
+        "interval": 5,
+        "on-click": "foot -e htop"
+    },
+
+    "disk": {
+            "interval": 30,
+    		"format": " {used}",
+    		"unit": "GB",
+    		"tooltip-format": " {percentage_used}%"
+    },
+
+    "temperature": {
+        "thermal-zone": 2,
+        "hwmon-path": "/sys/class/hwmon/hwmon2/temp1_input",
+        "critical-threshold": 80,
+        "format-critical": "🌡️ {temperatureC}°C",
+        "format": "🌡️ {temperatureC}°C",
+        "interval": 5
+    },
+
+    // Enhanced network         "format-ethernet": "🛜 {ipaddr}/{cidr}"
+    "network": {
+        "tooltip": true,
+        "rotate": 0,
+        "format-ethernet": "<span> {bandwidthDownBytes}  Up: {bandwidthUpBytes}</span>",
+        "format-linked": "{ifname} (No IP)",
+        "format-disconnected": "",
+        "tooltip-format-disconnected": "Disconnected",
+        "format-alt": " Up: {bandwidthUpBytes}",
+        "interval": 2
+    },
+
+    // Enhanced audio
+    "pulseaudio": {
+        "format": "🔊 {volume}%",
+        "format-bluetooth": "{icon} {volume}%",
+        "format-bluetooth-muted": "󰗿 muted",
+        "format-muted": "󰝟 muted",
+        "format-source": " {volume}%",
+        "format-source-muted": "",
+        "format-icons": {
+            "headphone": "",
+            "hands-free": "",
+            "headset": "",
+            "phone": "",
+            "portable": "",
+            "car": "",
+            "default": ["󰕿", "󰖀", "󰕾"]
+        },
+        "tooltip-format": "Volume: {volume}%",
+        "on-click": "pavucontrol",
+        "on-click-right": "pactl set-sink-mute @DEFAULT_SINK@ toggle",
+        "on-scroll-up": "pactl set-sink-volume @DEFAULT_SINK@ +2%",
+        "on-scroll-down": "pactl set-sink-volume @DEFAULT_SINK@ -2%"
+    },
+
+    // Enhanced battery
+    "battery": {
+        "states": {
+            "good": 95,
+            "warning": 30,
+            "critical": 15
+        },
+        "format": "{icon} {capacity}%",
+        "format-charging": "󰂄 {capacity}%",
+        "format-plugged": "󰂄 {capacity}%",
+        "format-alt": "{icon} {time}",
+        "format-icons": ["󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"],
+        "tooltip-format": "Battery: {capacity}%\nTime: {time}\nPower: {power}W",
+        "on-click": "foot -e powertop"
+    },
+
+    // Screen brightness
+    "backlight": {
+        "device": "intel_backlight",
+        "format": "{icon} {percent}%",
+        "format-icons": ["󰃞", "󰃟", "󰃠"],
+        "tooltip-format": "Brightness: {percent}%",
+        "on-scroll-up": "brightnessctl set +5%",
+        "on-scroll-down": "brightnessctl set 5%-"
+    },
+
+    // some script
+
+    "custom/custom.sh": {
+        "format": "{}",
+        "exec": "/path/to/script",
+        "interval": 30,
+        "tooltip": true,
+        "on-click": "/path/to/script",
+        "on-click-right": "/path/to/script"
+    },
+
+
+    // Idle inhibitor
+    "idle_inhibitor": {
+        "format": "{icon}",
+        "format-icons": {
+            "activated": "IDLE on",
+            "deactivated": "IDLE off"
+        },
+        "tooltip-format-activated": "Idle inhibitor: ON",
+        "tooltip-format-deactivated": "Idle inhibitor: OFF"
+    },
+
+    // Enhanced system tray
+    "tray": {
+        "icon-size": 14,
+        "spacing": 4,
+        "show-passive-items": true
+    }
+
+}
